@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tip Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="card">
+      <!-- Header -->
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 1.75rem;
+        "
+      >
+        <div>
+          <h1>Tip Calculator</h1>
+          <p class="subtitle">Split the bill with ease</p>
+        </div>
+        <button class="history-btn" id="historyToggle">
+          History (<span id="historyCount">0</span>)
+        </button>
+      </div>
+
+      <!-- ── CALCULATOR VIEW ── -->
+      <div id="calcView">
+        <div class="input-wrap">
+          <label>Bill Amount</label>
+          <span class="prefix">$</span>
+          <input
+            type="number"
+            id="bill"
+            placeholder="0.00"
+            min="0"
+            step="0.01"
+          />
+        </div>
+
+        <label>Tip Percentage</label>
+        <div class="tip-grid">
+          <button class="tip-btn" data-tip="10">10%</button>
+          <button class="tip-btn" data-tip="15">15%</button>
+          <button class="tip-btn" data-tip="20">20%</button>
+          <button class="tip-btn" data-tip="25">25%</button>
+        </div>
+        <div class="input-wrap">
+          <label>Custom %</label>
+          <span class="prefix" style="font-size: 0.85rem; color: var(--muted)"
+            >%</span
+          >
+          <input
+            type="number"
+            id="customTip"
+            placeholder="e.g. 18"
+            min="0"
+            max="100"
+            step="1"
+            style="padding-left: 1.8rem"
+          />
+        </div>
+
+        <label>Split Between</label>
+        <div class="split-row">
+          <button class="split-btn" id="dec">−</button>
+          <span class="split-count" id="splitCount">1</span>
+          <button class="split-btn" id="inc">+</button>
+          <span
+            style="
+              font-size: 0.7rem;
+              color: var(--muted);
+              letter-spacing: 0.06em;
+            "
+            >people</span
+          >
+        </div>
+
+        <hr class="divider" />
+
+        <div class="result-row">
+          <span class="result-label">Tip Amount</span>
+          <span class="result-value" id="tipAmount">$0.00</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Total</span>
+          <span class="result-value" id="totalAmount">$0.00</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Per Person</span>
+          <span class="result-value highlight" id="perPerson">$0.00</span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-save" id="saveBtn">Save to History</button>
+          <button class="btn btn-reset" id="resetBtn">Reset</button>
+        </div>
+      </div>
+
+      <!-- ── HISTORY VIEW ── -->
+      <div id="historyView" class="hidden">
+        <div class="history-list" id="historyList"></div>
+        <button class="clear-btn hidden" id="clearBtn">
+          Clear All History
+        </button>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
